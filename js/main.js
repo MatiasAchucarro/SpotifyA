@@ -7,7 +7,7 @@ const songList = [
     cover: "1.jpeg",
   },
   {
-    title: "A New Beginnig",
+    title: "A New Beginning",
     File: "anewbeginning.mp3",
     cover: "2.jpeg",
   },
@@ -35,10 +35,14 @@ const progressContainer = document.getElementById("progress-container");
 progressContainer.addEventListener("click", setProgress);
 //*Escuchar elemento audio
 audio.addEventListener("timeupdate", updateProgress);
+//*Al terminar, pasar a la siguiente
+audio.addEventListener("ended", () => nextSong());
 
 //*Escuchar click en el boton play
-play.addEventListener("click", () => {
-  if (audio.paused) {
+play.parentElement.addEventListener("click", () => {
+  if (actualSong < 0) {
+    loadSong(0);
+  } else if (audio.paused) {
     playSong();
   } else {
     pauseSong();
